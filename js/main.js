@@ -127,35 +127,33 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!typedTextSpan) return;
 
     const currentRole = roles[roleIndex];
+    let nextDelay = typingSpeed;
 
     if (isDeleting) {
-      // Erasing characters
+      // Erase character
       typedTextSpan.textContent = currentRole.substring(0, charIndex - 1);
       charIndex--;
-      
-      // Delay speed
-      setTimeout(typeEffect, eraseSpeed);
+      nextDelay = eraseSpeed;
     } else {
-      // Typing characters
+      // Type character
       typedTextSpan.textContent = currentRole.substring(0, charIndex + 1);
       charIndex++;
-
-      // Delay speed
-      setTimeout(typeEffect, typingSpeed);
+      nextDelay = typingSpeed;
     }
 
-    // Checking boundaries
+    // Determine state transitions
     if (!isDeleting && charIndex === currentRole.length) {
-      // Finished typing, pause, then start deleting
+      // Word completely typed -> pause before deleting
       isDeleting = true;
-      setTimeout(typeEffect, delayBetweenRoles);
+      nextDelay = delayBetweenRoles;
     } else if (isDeleting && charIndex === 0) {
-      // Finished erasing, switch to next word
+      // Word completely erased -> transition to next word after a small pause
       isDeleting = false;
       roleIndex = (roleIndex + 1) % roles.length;
-      // Small pause before typing again
-      setTimeout(typeEffect, 500);
+      nextDelay = 500;
     }
+
+    setTimeout(typeEffect, nextDelay);
   }
 
   // Start typing loop
