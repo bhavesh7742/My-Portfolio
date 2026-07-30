@@ -112,8 +112,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const roles = [
     "Full Stack Developer",
     "MERN Stack Developer",
-    "DSA Learner",
-    "GATE 2026 Aspirant"
+    "DevOps Engineer",
+    "DSA Enthusiast"
   ];
   
   let roleIndex = 0;
